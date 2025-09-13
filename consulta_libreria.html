@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Productos - Librería</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .search-box input[type="text"] {
+      width: 300px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px 0 0 4px;
+    }
+    .search-box button {
+      padding: 8px 12px;
+      border: none;
+      background-color: #5a67d8;
+      color: white;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+    .search-box button:hover {
+      background-color: #434190;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .product h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      color: #222;
+    }
+    .product p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .price {
+      font-weight: bold;
+      margin-top: 8px;
+      color: #2d3748;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Consulta de Productos - Librería</h1>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Buscar libros o útiles...">
+    <button onclick="searchProducts()">Buscar</button>
+  </div>
+
+  <div class="products" id="productsList">
+    <div class="product">
+      <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150" alt="Libro A">
+      <h3>Libro A</h3>
+      <p>Autor: Juan Pérez</p>
+      <p class="price">S/ 45.00</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.pexels.com/photos/1053683/pexels-photo-1053683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150" alt="Libro B">
+      <h3>Libro B</h3>
+      <p>Autor: María García</p>
+      <p class="price">S/ 60.00</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.pexels.com/photos/951240/pexels-photo-951240.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150" alt="Cuaderno Universitario">
+      <h3>Cuaderno Universitario</h3>
+      <p>Marca: Alpha</p>
+      <p class="price">S/ 12.00</p>
+    </div>
+
+    <div class="product">
+      <img src="https://images.pexels.com/photos/1764438/pexels-photo-1764438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=150" alt="Lapicero Azul">
+      <h3>Lapicero Azul</h3>
+      <p>Marca: Pilot</p>
+      <p class="price">S/ 4.50</p>
+    </div>
+  </div>
+
+  <script>
+    function searchProducts() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const products = document.querySelectorAll('.product');
+
+      products.forEach(product => {
+        const text = product.innerText.toLowerCase();
+        if (text.includes(input)) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
